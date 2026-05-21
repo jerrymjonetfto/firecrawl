@@ -1,0 +1,31 @@
+# docker-compose.override.yaml
+# 放在 firecrawl 仓库根目录与官方 docker-compose.yaml 同级
+# 作用：
+#   1. 用预构建镜像替代本地 build（避免小 VM 上 build 阶段 OOM）
+#   2. 给每个容器设合理的内存上限（适配 4GB RAM 主机）
+
+services:
+  api:
+    build: !reset null
+    image: ghcr.io/firecrawl/firecrawl:latest
+    cpus: 1.8
+    mem_limit: 2200M
+    memswap_limit: 2200M
+
+  playwright-service:
+    build: !reset null
+    image: ghcr.io/firecrawl/playwright-service:latest
+    cpus: 0.8
+    mem_limit: 1100M
+    memswap_limit: 1100M
+
+  nuq-postgres:
+    build: !reset null
+    image: ghcr.io/firecrawl/nuq-postgres:latest
+    mem_limit: 256M
+
+  rabbitmq:
+    mem_limit: 256M
+
+  redis:
+    mem_limit: 128M
